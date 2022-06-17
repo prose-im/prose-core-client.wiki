@@ -8,8 +8,6 @@ The steps that should be taken are described in order below:
 
 Those steps are common to app Prose app platforms, therefore they are defined there, in the common client library.
 
----
-
 ### 1. Authentication
 
 #### 1.1. Session lifecycle
