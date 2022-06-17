@@ -1,4 +1,6 @@
-This page lists the XEPs that should be implemented in Prose apps, in order to achieve the goals of what is specified in the designs:
+## XEPs To Implement
+
+This section lists the XEPs that should be implemented in Prose apps, in order to achieve the goals of what is specified in the designs:
 
 * XEP-001: XMPP Extension Protocols
 * XEP-0012: Last Activity
