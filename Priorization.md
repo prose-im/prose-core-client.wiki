@@ -24,6 +24,8 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 * [ ] Ability to logout and destroy session tokens
   * Description: Ability for the user to remove an account from the Prose app, which would need to destroy the session tokens from the server (not possible ATM, see concerns above).
 
+---
+
 ### 2. Sidebar
 
 #### 2.1. Contacts management
@@ -73,6 +75,8 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 * [ ] Grey out account switcher
   * Description: Multi-workspace capabilities TBD, as they may require some extra work on the core-client library.
+
+---
 
 ### 3. Messaging
 
@@ -128,6 +132,8 @@ Those steps are common to app Prose app platforms, therefore they are defined th
   * Features:
     * (prevent the whole user information bar from being shown, or show it but w/ placeholder data)
 
+---
+
 ### 4. Preferences
 
 #### 4.1. Account management
@@ -141,6 +147,8 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 * [ ] Grey out all preferences except account management
   * Description: Those preferences will come later, as we need them, and as we figure out whether we should store Prose app preferences somewhere on the server (which is possible), or locally only (eg. dark mode switcher, etc.).
+
+---
 
 ### 5. Misc.
 
