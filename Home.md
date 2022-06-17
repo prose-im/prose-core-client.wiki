@@ -4,7 +4,7 @@ The Prose Core Client project is where all core XMPP client manager and protocol
 
 ### XEPs To Implement
 
-The list of XEPs that should be implemented in Prose apps, in order to achieve the goals of what is specified in the designs, is available on the dedicated [Standards](./Standards) page.
+The list of XEPs that should be implemented in Prose apps, in order to achieve the goals of what is specified in the designs, is available on the dedicated [Standards](./Standards#xeps-to-implement) page.
 
 ### Tasks Priorization
 
