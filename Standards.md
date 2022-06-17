@@ -2,7 +2,7 @@
 
 This section lists the XEPs that should be implemented in Prose apps, in order to achieve the goals of what is specified in the designs:
 
-* [XEP-001](https://xmpp.org/extensions/xep-001.html): XMPP Extension Protocols
+* [XEP-0001](https://xmpp.org/extensions/xep-0001.html): XMPP Extension Protocols
 * [XEP-0012](https://xmpp.org/extensions/xep-0012.html): Last Activity
 * [XEP-0045](https://xmpp.org/extensions/xep-0045.html): Multi-User Chat
 * [XEP-0055](https://xmpp.org/extensions/xep-0055.html): Jabber Search
