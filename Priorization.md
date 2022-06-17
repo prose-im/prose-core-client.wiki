@@ -30,9 +30,15 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 * [ ] Implement fetching of roster (and refresh the local store w/ added, updated, removed contacts)
   * Description: Roster groups need to be supported, for which we can reserve group name "team" + "others" for "Team members" and "Other contacts". Other group names should be displayed as-is as sections.
+  * XEPs:
+    * RFC3921: Roster Management — https://xmpp.org/rfcs/rfc3921.html#roster
+    * XEP-0237: Roster Versioning — https://xmpp.org/extensions/xep-0237.html
+    * XEP-0162: Best Practices for Roster and Subscription Management — https://xmpp.org/extensions/xep-0162.html
 
 * [ ] Handle live roster updates from the server when connected (roster pushes)
   * Description: The server may push roster changes whenever the server-side roster gets updated (eg. by another connected Prose app). The local roster store should be updated.
+  * XEPs:
+    * RFC3921: Roster Management — https://xmpp.org/rfcs/rfc3921.html#roster
 
 * [ ] Implement a simple popup to start a new conversation with a target JID (a single JID for now)
   * Description: This comes handy to test messaging w/ different contacts and later test user-info fetching for same-server and federated contacts.
@@ -40,10 +46,14 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 #### 2.2. Current user states
 
 * [ ] Show logged-in user avatar
-  * Description: Use vCard 4 over PubSub/PEP (the server might not be compatible), do not use vcard-temp at all since it's been deprecated for 10+ years even if still widely used by XMPP clients.
+  * Description: Use User Avatar over PubSub/PEP (the server might not be compatible), do not use vcard-temp with avatars over vcard at all since it's been deprecated for 10+ years even if still widely used by XMPP clients.
+  * XEPs:
+    * XEP-0084: User Avatar — https://xmpp.org/extensions/xep-0084.html
 
 * [ ] Show logged-in user presence
   * Description: Subscribe to the presence for the local user resource (user@server.tld/resource) and reflect its value in the presence badge shown in the UI.
+  * XEPs:
+    * RFC3921: Exchanging Presence Information — https://xmpp.org/rfcs/rfc3921.html#presence
 
 #### 2.3. Lock some features
 
@@ -76,9 +86,17 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 * [ ] Ability to send simple text messages and receive them from the network
   * Description: Send messages w/ the `chat` type over XMPP, and receive `chat` messages back.
+  * XEPs:
+    * RFC3921: Exchanging Messages — https://xmpp.org/rfcs/rfc3921.html#messaging
+    * XEP-0308: Last Message Correction — https://xmpp.org/extensions/xep-0308.html
+    * XEP-0085: Chat State Notifications — https://xmpp.org/extensions/xep-0085.html
+    * XEP-0280: Message Carbons — https://xmpp.org/extensions/xep-0280.html
 
 * [ ] Fetch messaging history from the server using MAM (if the server supports MAM) and populate the store
   * Description: Do this upon opening the conversation for the first time since connection broke.
+  * XEPs:
+    * XEP-0313: Message Archive Management — https://xmpp.org/extensions/xep-0313.html
+    * XEP-0441: Message Archive Management Preferences — https://xmpp.org/extensions/xep-0441.html
 
 #### 3.2. Error handling
 
@@ -116,8 +134,23 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 * [ ] Implement account management
   * Description: Ability to add a new account, remove account, see connection status, server features, etc.
+  * XEPs:
+    * XEP-0115: Entity Capabilities — https://xmpp.org/extensions/xep-0115.html
 
 #### 4.2. Lock some features
 
 * [ ] Grey out all preferences except account management
   * Description: Those preferences will come later, as we need them, and as we figure out whether we should store Prose app preferences somewhere on the server (which is possible), or locally only (eg. dark mode switcher, etc.).
+
+### 5. Misc.
+
+#### 5.1. Protocol requirements
+
+* [ ] Implement auto-replies within the core client library to some common IQs stanza requests
+  * Description: Some IQ stanzas are commonly used by all XMPP clients and servers to query an XMPP client for some information, eg. its local time, ping it, etc. They should be implemented as silent handlers in the library (ie. they do not manipulate the store). Note that they are already implemented in the first version of the core client library, so the source code for this may simply be copy-pasted and adapted to the final library.
+  * XEPs:
+    * XEP-0092: Software Version — https://xmpp.org/extensions/xep-0092.html
+    * XEP-0012: Last Activity — https://xmpp.org/extensions/xep-0012.html
+    * XEP-0202: Entity Time — https://xmpp.org/extensions/xep-0202.html
+    * XEP-0199: XMPP Ping — https://xmpp.org/extensions/xep-0199.html
+    * XEP-0030: Service Discovery — https://xmpp.org/extensions/xep-0030.html
