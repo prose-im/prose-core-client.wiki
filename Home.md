@@ -12,4 +12,4 @@ The list of XEPs that should be implemented in Prose apps, in order to achieve t
 
 ## Research
 
-Research drafts can be found on the [Research] page.
+Research drafts can be found on the [Research](./Research) page.
