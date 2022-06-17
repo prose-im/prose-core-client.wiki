@@ -10,6 +10,8 @@ Those steps are common to app Prose app platforms, therefore they are defined th
 
 **👉 Note that those steps are tracked as individual issues in the [Prose App MVP](https://github.com/orgs/prose-im/projects/3/views/1) project.**
 
+---
+
 ### 1. Authentication
 
 #### 1.1. Session lifecycle
