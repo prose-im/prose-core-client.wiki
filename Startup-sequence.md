@@ -150,6 +150,7 @@ end
       <item id="bc36d8584dd707cd075947a16d251aad8a873f38"><data xmlns="urn:xmpp:avatar:data">/9j/4AAQSkZJRgABAQAASABIAAD...</data></item>
     </items>
   </pubsub>
+</iq>
 ```
 
 2.1.8 Send latest vCard
