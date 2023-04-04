@@ -10,7 +10,7 @@ The `MessageLike` struct represents generic XMPP messages and is essential for e
 4. `payload`: The message contents
 5. `is_first_message`: Signals if this message is the first message in the chat (see "First message marker…" below)
 
-The payload is an enum named `Payload` that handles various message components, including:
+The `Payload` enum handles various message components, including:
 
 1. `Correction`: Correction of a previous message with a new message (XEP-0308: Last Message Correction)
 2. `DeliveryReceipt`: Receipt sent by a recipient acknowledging delivery of a message (XEP-0184: Message Delivery Receipts)
