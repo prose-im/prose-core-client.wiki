@@ -2,7 +2,7 @@
 This article examines the key aspects of message handling in Prose. It covers structures for caching and reducing received messages, addresses idempotency concerns, and discusses disconnect and reconnect scenarios. Additionally, the article elaborates on the roles of various XMPP Extension Protocols (XEPs).
 
 ### Message Structure and Payload Handling
-A Rust struct, `MessageLike`, represents generic XMPP messages and is essential for efficiently managing diverse message components within the XMPP protocol. XMPP, with its highly extensible nature, treats communication elements like retractions, reactions, corrections, and delivery receipts as messages alike. The `MessageLike` structure contains the following fields:
+The `MessageLike` struct represents generic XMPP messages and is essential for efficiently managing diverse message components within the XMPP protocol. XMPP, with its highly extensible nature, treats communication elements like retractions, reactions, corrections, and delivery receipts as messages alike. The `MessageLike` structure contains the following fields:
 
 1. `id`: The unique identifier (UUID) for the message
 2. `from`: The sender’s JID (Jabber ID)
