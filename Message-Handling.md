@@ -20,19 +20,19 @@ The payload is an enum named `Payload` that handles various message components, 
 
 ```rust
 pub struct MessageLike {
-	id: message::Id,
-	from: Jid,
-	timestamp: DateTime<Utc>,
-	payload: Payload,
-	is_first_message: boolean
+  id: message::Id,
+  from: Jid,
+  timestamp: DateTime<Utc>,
+  payload: Payload,
+  is_first_message: boolean
 }  
   
 pub enum Payload {  
-	Correction(message::Id, String),  
-	DeliveryReceipt(message::Id),  
-	Message(String),  
-	Reaction(message::Id, Vec<Reaction>),  
-	Retraction(message::Id),  
+  Correction(message::Id, String),  
+  DeliveryReceipt(message::Id),  
+  Message(String),  
+  Reaction(message::Id, Vec<Reaction>),  
+  Retraction(message::Id),  
 }
 ```
 
@@ -49,13 +49,13 @@ The partial `MessageLike` objects are reduced into a more straightforward `Messa
 
 ```rust
 pub struct Message {
-	pub id: MessageId,
-	pub from: BareJid,
-	pub body: String,
-	pub timestamp: DateTime<Utc>,
-	pub is_read: bool,
-	pub is_edited: bool,
-	pub reactions: Vec<Reaction>,
+  pub id: MessageId,
+  pub from: BareJid,
+  pub body: String,
+  pub timestamp: DateTime<Utc>,
+  pub is_read: bool,
+  pub is_edited: bool,
+  pub reactions: Vec<Reaction>,
 }
 ```
 
