@@ -1,1 +1,2 @@
-[[High-level architecture]]
+- [[High-level architecture]]
+- [[Message Handling]]
