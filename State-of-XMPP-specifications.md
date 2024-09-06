@@ -27,7 +27,7 @@
 
 # Threads
 
-[Threads (XEP-0201)](https://xmpp.org/extensions/xep-0201.html#new) don't seem to be widely supported among Jabber clients. [Cheogram](https://cheogram.com) however does.
+[Threads (XEP-0201)](https://xmpp.org/extensions/xep-0201.html) don't seem to be widely supported among Jabber clients. [Cheogram](https://cheogram.com) however does.
 
 Here's the basic flow…
 
@@ -41,3 +41,7 @@ Here's the basic flow…
 4. To reply to a message tap the message to select its corresponding icon/Thread ID.
 
 This fits well with the specification, which doesn't specify a beginning or an end of a thread. A thread is merely an identifier by which a number of messages are strung together.
+
+For Prose's use-case there are two problems with this:
+1. Our users shouldn't think about creating a thread when they send a message. Instead a thread should be created automatically when a user replies to a message.
+2. We want to present messages in a thread hierarchically, which requires that we know what the first message in a thread is. This however is impossible without loading all messages from MAM first.
