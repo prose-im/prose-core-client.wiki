@@ -25,3 +25,19 @@
 | Mentions/References (XEP-0372, XEP-0452)                                            |     ⭕️<br>(in Fallback)     | ⭕️<br>(in Fallback)  |              ✅              |             ✅              |
 
 
+# Threads
+
+[Threads (XEP-0201)](https://xmpp.org/extensions/xep-0201.html#new) don't seem to be widely supported among Jabber clients. [Cheogram](https://cheogram.com) however does.
+
+Here's the basic flow…
+
+<img src="https://github.com/user-attachments/assets/3039cd08-f3c8-487c-9398-208d918e4943" width="200"/>
+<img src="https://github.com/user-attachments/assets/19dc3981-3fb4-4442-848a-97627c5ea5b9" width="200"/>
+<img src="https://github.com/user-attachments/assets/5352dff5-2309-4393-97ab-71f2570a86b3" width="200"/>
+
+1. Before you write a message select an icon representing the Thread ID to the left from the textfield.
+2. Send message.
+3. Select "Show only this thread" from the context menu to only show the messages in the selected thread.
+4. To reply to a message tap the message to select its corresponding icon/Thread ID.
+
+This fits well with the specification, which doesn't specify a beginning or an end of a thread. A thread is merely an identifier by which a number of messages are strung together.
