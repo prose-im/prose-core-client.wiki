@@ -73,7 +73,11 @@ graph TB
     Other clients won’t include a Thread ID in every sent message."]
     S20["Solution:
     In order to reply to a message that doesn’t include a Thread ID, use the ID of the replied-to message as the new Thread ID."]
-    
+
+    P40["Problem:
+    Clients that do not support threads will have no indication that a message is a reply to another message."]
+    S40["Solution:
+    Include a XEP-0461 reply to the prior message in a thread for each sent message?"]
 
     P30["Problem:
     Only messages with a Thread ID are considered part of a thread, which the replied-to message doesn't have."]
@@ -125,4 +129,6 @@ graph TB
     P32 --> B11 & S33
     P30 --> S30 & S31
     P31 --> P35
+
+    P40 --> S40
 ```
