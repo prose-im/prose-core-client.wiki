@@ -42,6 +42,87 @@ Here's the basic flow…
 
 This fits well with the specification, which doesn't specify a beginning or an end of a thread. A thread is merely an identifier by which a number of messages are strung together.
 
-For Prose's use-case there are two problems with this:
-1. Our users shouldn't think about creating a thread when they send a message. Instead a thread should be created automatically when a user replies to a message.
-2. We want to present messages in a thread hierarchically, which requires that we know what the first message in a thread is. This however is impossible without loading all messages from MAM first.
+We do have different requirements however…
+
+```mermaid
+graph TB
+    P10["Problem:
+    A message can only be replied to in a thread if the message already has a Thread ID."]
+    S10["Solution:
+    Include a Thread ID in every sent message, so that it can act as the beginning of a thread."]
+    B10["Background:
+    Our users shouldn't think about creating a thread when they send a (root-level) message. A thread should be created automatically when a user replies to that message."]
+
+
+    P11["Problem:
+    Threads according to XEP-0201 do not have a notion of a first message."]
+    S11["Solution:
+    Use the ID of the first message as the Thread ID, so that the first message can be identified as such.
+    "]
+    B11["Background:
+    This is needed so that we can display only the first message on the root-level of the conversation. The replies should only be visible after a click.
+    "]
+
+    P9["Problem:
+    Clients that do not support threads will not be able to reply to a thread. At best they will include a reply. So these messages will not be displayed as part of the thread."]
+    S9["Solution:
+    None"]
+
+
+    P20["Problem:
+    Other clients won’t include a Thread ID in every sent message."]
+    S20["Solution:
+    In order to reply to a message that doesn’t include a Thread ID, use the ID of the replied-to message as the new Thread ID."]
+    
+
+    P30["Problem:
+    Only messages with a Thread ID are considered part of a thread, which the replied-to message doesn't have."]
+    P31["Problem:
+    Other clients will not be able to reply in the thread of the original message, but will send a reply (XEP-0461) to that message instead."]
+    P32["Problem:
+    Now we won't be able to identify the replied-to message as the first message in the thread (just by looking at it)."]
+    S33["Solution:
+    When loading backwards in time we can check if we have Thread IDs that reference a certain message."]
+    P35["Problem:
+    When loading backward it would be impossible to decide if the reply should be displayed as part of the thread - unless we show every XEP-0461 reply as part of a thread, which could make sense?"]
+
+    S30["Solution:
+    When replying from Prose include a reply (XEP-0461) to the first message as a workaround. Other clients won't display the first message as part of the thread but at least it is quoted."]
+    S31["Solution:
+    To mitigate the workaround in Prose, implement a special handling so that the replied-to message is displayed as the first message in the thread."]
+
+    
+    P12["Problem:
+    Other clients (e.g. Cheogram) are not doing that but use new (random) Thread IDs instead.
+    "]
+    S12["Solution:
+    Mark Threads that were created with Prose with a custom attribute/element so that we know that there is a first message."]
+    S13["Alternative Solution:
+    Try to load message with Thread ID from MAM to check for its existence."]
+
+    P13["Problem:
+    The first message in a thread could still be unknown - without loading all messages from MAM"]
+    S14["Solution:
+    Use a custom MAM implementation that can find the first message in a thread."]
+    S15["(No) Solution:
+    Show messages inline like regular message, i.e. not in a thread."]
+
+    P10 --> S10 & B10
+    S10 --> P20
+
+    P9 --> S9
+    
+    P11 --> S11 & B11
+    S11 --> P12
+    P12 --> S12 & S13
+
+    S12 --> P13
+    S13 --> P13
+    P13 --> S14 & S15
+    
+    P20 --> S20
+    S20 --> P30 & P31 & P32
+    P32 --> B11 & S33
+    P30 --> S30 & S31
+    P31 --> P35
+```
